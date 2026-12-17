@@ -2,6 +2,38 @@
   <img src="assets/frosty-studio-hero.svg" alt="Frosty Studio by Blackfrost — Qwen Image 2.1, video creation, and agent tools" width="100%">
 </p>
 
+> [!IMPORTANT]
+> **Frosty Studio has moved to [github.com/nevenhsu/frosty](https://github.com/nevenhsu/frosty).** This repository is no longer updated.
+>
+> **Frosty Studio 已搬到 [github.com/nevenhsu/frosty](https://github.com/nevenhsu/frosty)。** 這個 repo 不再更新。
+>
+> **Frosty Studio 已迁移到 [github.com/nevenhsu/frosty](https://github.com/nevenhsu/frosty)。** 此仓库不再更新。
+
+## Moving to the new repository · 搬家到新 repo · 迁移到新仓库
+
+**EN** — The new repository is also the install folder. Your models (~19 GB) and ComfyUI only need to be moved, but setup finds them by folder name, so **move and rename two folders by hand first**: `ComfyUI/` → `frosty/comfyui/` (lowercase) and `qwen21-downloads/` → `frosty/qwen21-downloads/`. Close Frosty's Terminal window, then paste the commands below. The new clone's git remote already points to the new repository.
+
+**繁中** — 新的 repo 本身就是安裝資料夾。模型（約 19 GB）和 ComfyUI 只要搬過去就好，但 setup 是用資料夾名稱找它們的，所以**要先手動搬移並改名兩個資料夾**：`ComfyUI/` → `frosty/comfyui/`（小寫），`qwen21-downloads/` → `frosty/qwen21-downloads/`。先關掉 Frosty 的終端機視窗，再貼上下面的指令。新 clone 的 git remote 已經指向新 repo。
+
+**简中** — 新的仓库本身就是安装文件夹。模型（约 19 GB）和 ComfyUI 只需移过去，但 setup 按文件夹名称找它们，所以**要先手动移动并重命名两个文件夹**：`ComfyUI/` → `frosty/comfyui/`（小写），`qwen21-downloads/` → `frosty/qwen21-downloads/`。先关闭 Frosty 的终端窗口，再粘贴下面的命令。新 clone 的 git remote 已经指向新仓库。
+
+```bash
+cd ~/AI   # the folder that holds ComfyUI, frosty-vl and qwen21-downloads / 放這三個資料夾的地方 / 存放这三个文件夹的位置
+git clone https://github.com/nevenhsu/frosty.git frosty
+mv ComfyUI frosty/comfyui            # lowercase / 改成小寫 / 改为小写
+mv qwen21-downloads frosty/qwen21-downloads
+for p in .venv-comfy .venv-mcp .env outputs; do [ -e "frosty-vl/$p" ] && mv "frosty-vl/$p" "frosty/frosty-vl/$p"; done
+for d in server/data comfyui/data; do [ -d "frosty-vl/$d" ] && rsync -a --ignore-existing "frosty-vl/$d/" "frosty/frosty-vl/$d/"; done
+mv start-comfyui-qwen21.command* start-frosty-qwen21.command "Frosty Studio.app" ~/.Trash/ 2>/dev/null
+open "frosty/Frosty Setup.app"
+```
+
+Every model should show `Verified; skipping download.` · 每個模型都應顯示 `Verified; skipping download.` · 每个模型都应显示 `Verified; skipping download.`
+
+Full guide · 完整說明 · 完整说明: [English](https://github.com/nevenhsu/frosty/blob/main/frosty-vl/docs/MIGRATING-FROM-FROSTY-VL.md) · [繁體中文](https://github.com/nevenhsu/frosty/blob/main/frosty-vl/docs/MIGRATING-FROM-FROSTY-VL.zh-TW.md) · [简体中文](https://github.com/nevenhsu/frosty/blob/main/frosty-vl/docs/MIGRATING-FROM-FROSTY-VL.zh-CN.md)
+
+---
+
 # Frosty Studio
 
 **Qwen Image 2.1 at the center. Video and agent workflows alongside it.**
